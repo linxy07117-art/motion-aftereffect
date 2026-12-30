@@ -32,7 +32,7 @@
     justify-content:flex-start; gap:17px; will-change:transform; }
   .line { flex:0 0 auto; width:100%; white-space:nowrap; overflow:hidden; text-align:center;
     font-size:clamp(19px,5.2vw,27px); line-height:1.45; font-weight:650; color:#f4f7fa; letter-spacing:.04em; }
-  #fixation { position:absolute; z-index:5; left:50%; top:50%; transform:translate(-50%,-50%);
+  #fixation { position:absolute; z-index:5; left:50%; top:45%; transform:translate(-50%,-50%);
     color:#8bd3c7; font-size:34px; line-height:1; font-weight:400; pointer-events:none;
     text-shadow:0 0 8px rgba(139,211,199,.25); }
   #timer { position:absolute; z-index:6; top:max(12px,env(safe-area-inset-top)); right:16px;
@@ -48,7 +48,7 @@
 <main>
   <section id="intro" class="screen active">
     <div class="wrap">
-      <p class="small">一个视觉体验</p>
+      <p class="small">一个视觉体验~</p>
       <h1>当静止的世界<br>开始滑动</h1>
       <p class="lead">准备好了吗？接下来请注视屏幕中央，看看移开屏幕后会发生什么。</p>
       <button id="startBtn" class="btn">开始体验</button>
@@ -58,7 +58,7 @@
   <section id="ready" class="screen">
     <div class="wrap">
       <p class="small">准备</p>
-      <h1>站稳，注视中央的＋</h1>
+      <h1>保持身体静止，注视中央的＋</h1>
       <p>尽量保持注视，不要追着文字移动。</p>
       <div style="font-size:54px;color:var(--accent);margin:28px 0">＋</div>
       <div id="countdown" class="result">3</div>
@@ -74,8 +74,8 @@
   <section id="remove" class="screen">
     <div class="wrap">
       <p class="small">体验继续</p>
-      <h1>移开手机</h1>
-      <p class="lead">看向前方静止的墙面或物体。</p>
+      <h1>看着屏幕</h1>
+      <p class="lead">或看向前方静止的墙面或物体。</p>
       <p>你感觉它在移动吗？</p>
       <button id="recordBtn" class="btn">记录感受</button>
     </div>
@@ -100,7 +100,7 @@
       <p class="small">体验完成</p>
       <h1>谢谢参与！</h1>
       <div id="answer" class="result"></div>
-      <p>你的体验已记录在本页面。</p>
+      <p>~~~</p>
       <button id="againBtn" class="btn">重新体验</button>
       <button id="homeBtn" class="btn secondary">返回首页</button>
     </div>
@@ -115,7 +115,7 @@
     if (id !== "stimulus") $("stimulus").classList.remove("active");
   };
   const durationMs = 20000;
-  const speed = 150;
+  const speed = 200;
   let selected = null, raf = null, startTime = 0, lastTime = 0, y = 0, timers = [];
 
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
