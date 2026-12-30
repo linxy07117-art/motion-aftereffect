@@ -12,7 +12,7 @@
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif; }
   body { min-height:100svh; overflow:hidden; }
   button { font:inherit; }
-  .screen { display:none; min-height:100svh; padding: max(22px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  .screen { display:none; position:relative; min-height:100svh; padding: max(22px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
     align-items:center; justify-content:center; flex-direction:column; text-align:center; }
   .screen.active { display:flex; }
   .wrap { width:min(100%,520px); }
@@ -32,16 +32,23 @@
     justify-content:flex-start; gap:17px; will-change:transform; }
   .line { flex:0 0 auto; width:100%; white-space:nowrap; overflow:hidden; text-align:center;
     font-size:clamp(19px,5.2vw,27px); line-height:1.45; font-weight:650; color:#f4f7fa; letter-spacing:.04em; }
-  #fixation { position:absolute; z-index:5; left:50%; top:45%; transform:translate(-50%,-50%);
+  #fixation, #readyFixation { position:absolute; z-index:5; left:50%; top:45%; transform:translate(-50%,-50%);
     color:#8bd3c7; font-size:34px; line-height:1; font-weight:400; pointer-events:none;
     text-shadow:0 0 8px rgba(139,211,199,.25); }
+  #readyFixation { position:fixed; font-size:54px; }
   #timer { position:absolute; z-index:6; top:max(12px,env(safe-area-inset-top)); right:16px;
     color:#aebdca; font-size:14px; font-variant-numeric:tabular-nums; }
-  #remove { justify-content:flex-end; position:relative; }
+  #remove { justify-content:flex-start; position:relative; overflow:hidden; }
   #afterFixation { position:fixed; z-index:2; left:50%; top:45%; transform:translate(-50%,-50%);
     color:#8bd3c7; font-size:34px; line-height:1; font-weight:400; pointer-events:none;
     text-shadow:0 0 8px rgba(139,211,199,.25); }
-  #remove .wrap { position:relative; z-index:3; padding-bottom:5vh; }
+  #remove .wrap { position:relative; z-index:3; height:calc(100svh - max(22px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom)));
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:8vh 0 2vh; }
+  #remove .wrap .small { margin:0 0 5px; }
+  #remove .wrap h1 { margin:0; }
+  #remove .wrap .lead { margin-top:calc(44svh - 105px); max-width:480px; }
+  #remove .wrap p:not(.small):not(.lead) { margin:4px 0 0; }
+  #remove .wrap .btn { margin-top:auto; max-width:520px; }
   .choice { display:block; width:100%; border:1px solid #435967; background:#192632; color:var(--ink);
     border-radius:14px; padding:16px; margin:10px 0; text-align:left; font-size:17px; cursor:pointer; }
   .choice:focus-visible,.btn:focus-visible { outline:3px solid #fff; outline-offset:3px; }
@@ -55,7 +62,7 @@
     <div class="wrap">
       <p class="small">一个视觉体验</p>
       <h1>当静止的世界<br>开始滑动</h1>
-      <p class="lead">准备好了吗？接下来请注视屏幕中央，看看移开屏幕后会发生什么。</p>
+      <p class="lead">准备好了吗？接下来请注视屏幕中央，观察看完滚动的文字后会发生什么。</p>
       <button id="startBtn" class="btn">开始体验</button>
     </div>
   </section>
@@ -63,9 +70,9 @@
   <section id="ready" class="screen">
     <div class="wrap">
       <p class="small">准备</p>
-      <h1>站稳，注视中央的＋</h1>
+      <h1>保持身体静止，注视中央的＋</h1>
       <p>尽量保持注视，不要追着文字移动。</p>
-      <div style="font-size:54px;color:var(--accent);margin:28px 0">＋</div>
+      <div id="readyFixation" aria-hidden="true">＋</div>
       <div id="countdown" class="result">3</div>
     </div>
   </section>
@@ -121,7 +128,7 @@
     if (id !== "stimulus") $("stimulus").classList.remove("active");
   };
   const durationMs = 20000;
-  const speed = 180;
+  const speed = 165;
   let selected = null, raf = null, startTime = 0, lastTime = 0, y = 0, timers = [];
 
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
