@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>当静止的世界开始滑动｜视觉体验</title>
+<style>
+  :root { color-scheme: dark; --bg:#101820; --panel:#192632; --ink:#f4f7fa; --muted:#aebdca; --accent:#8bd3c7; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; width:100%; min-height:100%; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif; }
+  body { min-height:100svh; overflow:hidden; }
+  button { font:inherit; }
+  .screen { display:none; min-height:100svh; padding: max(22px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    align-items:center; justify-content:center; flex-direction:column; text-align:center; }
+  .screen.active { display:flex; }
+  .wrap { width:min(100%,520px); }
+  h1 { font-size:clamp(27px,7vw,38px); line-height:1.2; margin:0 0 14px; letter-spacing:.02em; }
+  h2 { font-size:23px; margin:0 0 12px; }
+  p { color:var(--muted); line-height:1.75; margin:10px 0; font-size:16px; }
+  .lead { color:var(--ink); font-size:18px; }
+  .panel { background:var(--panel); border:1px solid #314452; border-radius:20px; padding:20px; margin:22px 0; text-align:left; }
+  .steps { padding-left:1.25em; margin:8px 0 0; color:var(--muted); line-height:1.9; }
+  .btn { border:0; border-radius:999px; background:var(--accent); color:#102027; padding:15px 24px;
+    min-height:52px; width:100%; font-weight:750; cursor:pointer; margin-top:12px; }
+  .btn.secondary { background:#293b49; color:var(--ink); border:1px solid #435967; }
+  .small { font-size:13px; color:var(--muted); }
+  #stimulus { position:fixed; inset:0; display:none; overflow:hidden; background:#101820; }
+  #stimulus.active { display:block; }
+  #textField { position:absolute; inset:0 0 auto; display:flex; flex-direction:column; align-items:stretch;
+    justify-content:flex-start; gap:17px; will-change:transform; }
+  .line { flex:0 0 auto; width:100%; white-space:nowrap; overflow:hidden; text-align:center;
+    font-size:clamp(19px,5.2vw,27px); line-height:1.45; font-weight:650; color:#f4f7fa; letter-spacing:.04em; }
+  #fixation { position:absolute; z-index:5; left:50%; top:50%; transform:translate(-50%,-50%);
+    color:#8bd3c7; font-size:34px; line-height:1; font-weight:400; pointer-events:none;
+    text-shadow:0 0 8px rgba(139,211,199,.25); }
+  #timer { position:absolute; z-index:6; top:max(12px,env(safe-area-inset-top)); right:16px;
+    color:#aebdca; font-size:14px; font-variant-numeric:tabular-nums; }
+  .choice { display:block; width:100%; border:1px solid #435967; background:#192632; color:var(--ink);
+    border-radius:14px; padding:16px; margin:10px 0; text-align:left; font-size:17px; cursor:pointer; }
+  .choice:focus-visible,.btn:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .choice.selected { border-color:var(--accent); background:#203d40; }
+  .result { font-size:20px; color:var(--accent); font-weight:700; margin:18px 0; }
+</style>
+</head>
+<body>
+<main>
+  <section id="intro" class="screen active">
+    <div class="wrap">
+      <p class="small">一个视觉体验</p>
+      <h1>当静止的世界<br>开始滑动</h1>
+      <p class="lead">准备好了吗？接下来请注视屏幕中央，看看移开屏幕后会发生什么。</p>
+      <button id="startBtn" class="btn">开始体验</button>
+    </div>
+  </section>
+
+  <section id="ready" class="screen">
+    <div class="wrap">
+      <p class="small">准备</p>
+      <h1>站稳，注视中央的＋</h1>
+      <p>尽量保持注视，不要追着文字移动。</p>
+      <div style="font-size:54px;color:var(--accent);margin:28px 0">＋</div>
+      <div id="countdown" class="result">3</div>
+    </div>
+  </section>
+
+  <section id="stimulus" aria-label="向上滚动文字刺激">
+    <div id="timer">20 秒</div>
+    <div id="textField"></div>
+    <div id="fixation" aria-hidden="true">＋</div>
+  </section>
+
+  <section id="remove" class="screen">
+    <div class="wrap">
+      <p class="small">体验继续</p>
+      <h1>移开手机</h1>
+      <p class="lead">看向前方静止的墙面或物体。</p>
+      <p>你感觉它在移动吗？</p>
+      <button id="recordBtn" class="btn">记录感受</button>
+    </div>
+  </section>
+
+  <section id="survey" class="screen">
+    <div class="wrap">
+      <p class="small">主观感受记录</p>
+      <h1>你感觉物体如何运动？</h1>
+      <p>你刚才感觉静止物体如何运动？</p>
+      <button class="choice" data-value="down">↓　向下移动</button>
+      <button class="choice" data-value="up">↑　向上移动</button>
+      <button class="choice" data-value="none">—　没有明显运动感</button>
+      <button class="choice" data-value="other">？　不确定 / 其他</button>
+      <button id="submitBtn" class="btn" disabled>提交记录</button>
+      <p class="small">记录仅显示在当前设备上，不会自动上传或收集个人数据。</p>
+    </div>
+  </section>
+
+  <section id="done" class="screen">
+    <div class="wrap">
+      <p class="small">体验完成</p>
+      <h1>谢谢参与！</h1>
+      <div id="answer" class="result"></div>
+      <p>你的体验已记录在本页面。</p>
+      <button id="againBtn" class="btn">重新体验</button>
+      <button id="homeBtn" class="btn secondary">返回首页</button>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const screens = ["intro","ready","stimulus","remove","survey","done"];
+  const show = id => {
+    screens.forEach(s => $(s).classList.toggle("active", s === id));
+    if (id !== "stimulus") $("stimulus").classList.remove("active");
+  };
+  const durationMs = 20000;
+  const speed = 150;
+  let selected = null, raf = null, startTime = 0, lastTime = 0, y = 0, timers = [];
+
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function buildText() {
+    const field = $("textField");
+    field.innerHTML = "";
+    const phrase = "我们看到的运动是真的吗？　视觉世界正在移动　";
+    for (let i = 0; i < 70; i++) {
+      const line = document.createElement("div");
+      line.className = "line";
+      line.textContent = phrase + phrase;
+      field.appendChild(line);
+    }
+  }
+  function startStimulus() {
+    buildText();
+    $("stimulus").classList.add("active");
+    screens.forEach(s => $(s).classList.toggle("active", s === "stimulus"));
+    y = 0; startTime = performance.now(); lastTime = startTime;
+    $("textField").style.transform = "translateY(0px)";
+    function frame(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      y -= speed * dt;
+      $("textField").style.transform = `translateY(${y}px)`;
+      const remaining = Math.max(0, Math.ceil((durationMs - (now - startTime)) / 1000));
+      $("timer").textContent = remaining + " 秒";
+      if (now - startTime < durationMs) raf = requestAnimationFrame(frame);
+      else {
+        $("stimulus").classList.remove("active");
+        show("remove");
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function begin() {
+    clearTimers();
+    if (raf) cancelAnimationFrame(raf);
+    show("ready");
+    let n = 3;
+    $("countdown").textContent = n;
+    const tick = () => {
+      n--;
+      if (n > 0) {
+        $("countdown").textContent = n;
+        timers.push(setTimeout(tick, 1000));
+      } else startStimulus();
+    };
+    timers.push(setTimeout(tick, 1000));
+  }
+  $("startBtn").addEventListener("click", begin);
+  $("recordBtn").addEventListener("click", () => {
+    selected = null;
+    document.querySelectorAll(".choice").forEach(b => b.classList.remove("selected"));
+    $("submitBtn").disabled = true;
+    show("survey");
+  });
+  document.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => {
+    selected = btn.dataset.value;
+    document.querySelectorAll(".choice").forEach(b => b.classList.toggle("selected", b === btn));
+    $("submitBtn").disabled = false;
+  }));
+  $("submitBtn").addEventListener("click", () => {
+    const labels = {down:"你报告：感觉静止物体向下移动。",up:"你报告：感觉静止物体向上移动。",none:"你报告：没有明显的运动感。",other:"你报告：其他方向或不确定。"};
+    $("answer").textContent = labels[selected] || "";
+    show("done");
+  });
+  $("againBtn").addEventListener("click", begin);
+  $("homeBtn").addEventListener("click", () => { clearTimers(); if (raf) cancelAnimationFrame(raf); show("intro"); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && $("stimulus").classList.contains("active")) {
+      if (raf) cancelAnimationFrame(raf);
+      $("stimulus").classList.remove("active");
+      show("remove");
+    }
+  });
+})();
+</script>
+</body>
+</html>
